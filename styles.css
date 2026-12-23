@@ -1501,10 +1501,7 @@ button {
 .poster-highlight,
 .raw-filter.is-active,
 .toast {
-  background-image: url("src/assets/images/steel_thread_tex_1798008769619.jpg");
   background-color: var(--accent);
-  background-blend-mode: overlay;
-  background-size: 120px 120px;
   box-shadow: 0 2px 6px rgba(15, 22, 30, 0.22);
 }
 
