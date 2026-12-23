@@ -445,10 +445,10 @@
     const showJobs = ui.expFilter === 'all' || ui.expFilter === 'job';
     const showExh = ui.expFilter === 'all' || ui.expFilter === 'exhibition';
     const activeCount = ui.expFilter === 'exhibition'
-      ? exhibitions.length
-      : ui.expFilter === 'job'
-        ? jobs.length
-        : data.experiences.length;
+          ? exhibitions.length
+          : ui.expFilter === 'job'
+            ? jobs.length
+            : data.experiences.length;
 
     return `
       <section class="inner" aria-label="experiences">
