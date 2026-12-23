@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>net.index</title>
+  <meta name="description" content="a minimalist 2000s internet art portfolio with niche archive typography, artworks, experiences, and contact information.">
+  <meta property="og:title" content="net.index">
+  <meta property="og:description" content="a minimalist 2000s internet art portfolio with niche archive typography, artworks, experiences, and contact information.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Cutive+Mono&family=Jacquard+12&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne+Mono&family=Syne:wght@500;700;800&family=Xanh+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">skip</a>
+
+  <main id="stage" class="stage" tabindex="-1"></main>
+
+  <!-- fullscreen lightbox / editor sheet -->
+  <div id="modalRoot" class="modal-root" hidden></div>
+
+  <!-- tiny feedback note -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- global lo-fi background noise & scanline fx (sits behind images) -->
+  <div class="fx-noise" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+
+  <!-- svg steel-embroidery filters applied strictly to letters & ui chrome, never images -->
+  <svg width="0" height="0" class="fx-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- raised 3d steel satin-stitch embroidery for big titles & buttons (wraps real thread photo clip) -->
+      <filter id="steel-embroidery" x="-8%" y="-10%" width="116%" height="122%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.46 0.16" numOctaves="2" seed="3" result="edgeNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.75" xChannelSelector="R" yChannelSelector="G" result="stitched"/>
+        <feGaussianBlur in="stitched" stdDeviation="2.1" result="bump"/>
+        <feSpecularLighting in="bump" surfaceScale="4.6" specularConstant="1.12" specularExponent="18" lighting-color="#f2f7ff" result="spec">
+          <feDistantLight azimuth="225" elevation="56"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="stitched" operator="in" result="specClip"/>
+        <feComposite in="stitched" in2="specClip" operator="arithmetic" k1="0" k2="1.05" k3="0.62" k4="0" result="lit"/>
+        <feComposite in="lit" in2="stitched" operator="in" result="cleanLit"/>
+        <feDropShadow in="cleanLit" dx="1.2" dy="2.6" stdDeviation="1.25" flood-color="#0d131a" flood-opacity="0.48"/>
+      </filter>
+
+      <!-- bright chrome steel embroidery for dark lightbox heading -->
+      <filter id="steel-embroidery-light" x="-8%" y="-10%" width="116%" height="122%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.42 0.16" numOctaves="2" seed="8" result="edgeNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="stitched"/>
+        <feGaussianBlur in="stitched" stdDeviation="1.8" result="bump"/>
+        <feSpecularLighting in="bump" surfaceScale="4.8" specularConstant="1.35" specularExponent="20" lighting-color="#ffffff" result="spec">
+          <feDistantLight azimuth="225" elevation="58"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="stitched" operator="in" result="specClip"/>
+        <feComposite in="stitched" in2="specClip" operator="arithmetic" k1="0" k2="1.35" k3="0.72" k4="0" result="lit"/>
+        <feComposite in="lit" in2="stitched" operator="in" result="cleanLit"/>
+        <feDropShadow in="cleanLit" dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.8"/>
+      </filter>
+
+      <!-- crisp tight stitched steel edge + subtle metallic sheen for small readable text & ui -->
+      <filter id="steel-stitch-sm" x="-4%" y="-6%" width="108%" height="114%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9 0.24" numOctaves="2" seed="11" result="fiber"/>
+        <feDisplacementMap in="SourceGraphic" in2="fiber" scale="0.62" xChannelSelector="R" yChannelSelector="G" result="stitched"/>
+        <feDropShadow in="stitched" dx="0.45" dy="0.95" stdDeviation="0.4" flood-color="#2a333d" flood-opacity="0.34"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
