@@ -1,8 +1,7 @@
-/* net.index — niche 2000s internet art runtime */
+/* net.index â€” niche 2000s internet art runtime */
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'netindex_portfolio_v1';
   const CATEGORIES = ['All', 'Installation', 'Video'];
 
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
@@ -88,34 +87,7 @@
     return base;
   }
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        return normalizeState(JSON.parse(raw));
-      }
-    } catch {
-      // fallback to seed data
-    }
-    return normalizeState(null);
-  }
-
-  let data = loadState();
-
-  // silent console helper for exporting browser-saved data into data.js for GitHub Pages
-  window.exportPortfolioData = function exportPortfolioData() {
-    const content = '/* portfolio data */\nwindow.PORTFOLIO_SEED = ' + JSON.stringify(data, null, 2) + ';\n';
-    const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'data.js';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return 'downloaded data.js — replace data.js in your github repo with this file';
-  };
+  let data = normalizeState(clone(window.PORTFOLIO_SEED));
 
   const ui = {
     route: parseHash(),
@@ -187,7 +159,7 @@
     }
     document.title = (next === 'home'
       ? (data.profile.brand || 'net.index')
-      : `${next} — ${data.profile.brand || 'net.index'}`).toLowerCase();
+      : `${next} â€” ${data.profile.brand || 'net.index'}`).toLowerCase();
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
     stage.focus({ preventScroll: true });
@@ -208,7 +180,7 @@
     const num = String(idx + 1).padStart(2, '0');
     return `
       <div class="${cls}">
-        <span style="font-size:10px;">${num} / ${esc(item.year || '—')}</span>
+        <span style="font-size:10px;">${num} / ${esc(item.year || 'â€”')}</span>
         <span class="art-fallback-title">${esc(item.title)}</span>
       </div>
     `;
@@ -226,7 +198,7 @@
         draggable="false"
         data-fallback-idx="${idx}"
         data-fallback-title="${esc(item.title)}"
-        data-fallback-year="${esc(item.year || '—')}"
+        data-fallback-year="${esc(item.year || 'â€”')}"
         data-fallback-style="${esc(item.fallbackStyle || 'cobalt')}"
       >
     `;
@@ -240,7 +212,7 @@
         wrapper.innerHTML = renderFallbackBox(
           {
             title: img.dataset.fallbackTitle || 'untitled',
-            year: img.dataset.fallbackYear || '—',
+            year: img.dataset.fallbackYear || 'â€”',
             fallbackStyle: img.dataset.fallbackStyle || 'cobalt'
           },
           idx
@@ -407,7 +379,7 @@
                   </h2>
                   <span class="c-year">${esc(item.year)}</span>
                 </div>
-                <div class="c-sub">${esc(item.category.toLowerCase())} / ${esc(item.medium)}${imgCount > 1 ? ` · ${imgCount} images` : ''}</div>
+                <div class="c-sub">${esc(item.category.toLowerCase())} / ${esc(item.medium)}${imgCount > 1 ? ` Â· ${imgCount} images` : ''}</div>
               </article>
             `;
             }).join('')}
@@ -472,13 +444,18 @@
 
     const showJobs = ui.expFilter === 'all' || ui.expFilter === 'job';
     const showExh = ui.expFilter === 'all' || ui.expFilter === 'exhibition';
+    const activeCount = ui.expFilter === 'exhibition'
+      ? exhibitions.length
+      : ui.expFilter === 'job'
+        ? jobs.length
+        : data.experiences.length;
 
     return `
       <section class="inner" aria-label="experiences">
         ${renderInnerBar('experiences')}
 
         <div class="wild-page-head">
-          <h1 class="wild-h1" aria-label="experiences">${mixWord('exp.cv', PAT_EXP)}<sup>${String(data.experiences.length).padStart(2, '0')}</sup></h1>
+          <h1 class="wild-h1" aria-label="experiences">${mixWord('exp.cv', PAT_EXP)}<sup>${String(activeCount).padStart(2, '0')}</sup></h1>
           <div class="wild-head-side">
             <div style="display:flex;gap:14px;align-items:center;">
               <button type="button" class="raw-link raw-link--ink" id="openPrintCvBtn">print pdf</button>
@@ -580,7 +557,7 @@
                 <div id="contactFormError"></div>
                 ${receipt ? `
                   <div class="form-success" role="status">
-                    draft prepared for <strong>${esc(receipt.name)}</strong> —
+                    draft prepared for <strong>${esc(receipt.name)}</strong> â€”
                     <a class="raw-link" href="${esc(receipt.mailto)}">open in mail app &rarr;</a>
                   </div>
                 ` : ''}
@@ -749,8 +726,8 @@
     showModal(`
       <div class="lightbox-shell" role="dialog" aria-modal="true" aria-label="${esc(item.title)}">
         <div class="lightbox-top">
-          <span>${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}${hasGallery ? ` · image ${activeImgIdx + 1}/${imgs.length}` : ''}</span>
-          <button type="button" data-close-modal>close ×</button>
+          <span>${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}${hasGallery ? ` Â· image ${activeImgIdx + 1}/${imgs.length}` : ''}</span>
+          <button type="button" data-close-modal>close Ã—</button>
         </div>
         <div class="lightbox-grid">
           <div class="lightbox-media ${hasGallery ? 'lightbox-media--multi' : ''}">
@@ -778,7 +755,7 @@
           <div class="lightbox-info">
             <h2 class="lightbox-title">${esc(item.title)}</h2>
             <div class="lightbox-meta">
-              <div>${esc(item.year)} · ${esc(item.category.toLowerCase())}${hasGallery ? ` · ${imgs.length} images` : ''}</div>
+              <div>${esc(item.year)} Â· ${esc(item.category.toLowerCase())}${hasGallery ? ` Â· ${imgs.length} images` : ''}</div>
               <div>${esc(item.medium)}</div>
               ${item.dimensions ? `<div>${esc(item.dimensions)}</div>` : ''}
             </div>
@@ -820,8 +797,16 @@
     render();
   });
 
+  window.addEventListener('hashchange', () => {
+    const next = parseHash();
+    if (next !== ui.route) {
+      ui.route = next;
+      render();
+    }
+  });
+
   document.title = (ui.route === 'home'
     ? (data.profile.brand || 'net.index')
-    : `${ui.route} — ${data.profile.brand || 'net.index'}`).toLowerCase();
+    : `${ui.route} â€” ${data.profile.brand || 'net.index'}`).toLowerCase();
   render();
 })();
