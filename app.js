@@ -1,4 +1,4 @@
-/* net.index â€” niche 2000s internet art runtime */
+/* net.index - niche 2000s internet art runtime */
 (() => {
   'use strict';
 
@@ -159,7 +159,7 @@
     }
     document.title = (next === 'home'
       ? (data.profile.brand || 'net.index')
-      : `${next} â€” ${data.profile.brand || 'net.index'}`).toLowerCase();
+      : `${next} - ${data.profile.brand || 'net.index'}`).toLowerCase();
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
     stage.focus({ preventScroll: true });
@@ -180,7 +180,7 @@
     const num = String(idx + 1).padStart(2, '0');
     return `
       <div class="${cls}">
-        <span style="font-size:10px;">${num} / ${esc(item.year || 'â€”')}</span>
+        <span style="font-size:10px;">${num} / ${esc(item.year || '-')}</span>
         <span class="art-fallback-title">${esc(item.title)}</span>
       </div>
     `;
@@ -198,7 +198,7 @@
         draggable="false"
         data-fallback-idx="${idx}"
         data-fallback-title="${esc(item.title)}"
-        data-fallback-year="${esc(item.year || 'â€”')}"
+        data-fallback-year="${esc(item.year || '-')}"
         data-fallback-style="${esc(item.fallbackStyle || 'cobalt')}"
       >
     `;
@@ -212,7 +212,7 @@
         wrapper.innerHTML = renderFallbackBox(
           {
             title: img.dataset.fallbackTitle || 'untitled',
-            year: img.dataset.fallbackYear || 'â€”',
+            year: img.dataset.fallbackYear || '-',
             fallbackStyle: img.dataset.fallbackStyle || 'cobalt'
           },
           idx
@@ -355,7 +355,7 @@
             `).join('')}
           </div>
           <div class="raw-filters" role="group" aria-label="view mode">
-            <button type="button" class="raw-filter ${ui.artView === 'grid' ? 'is-active' : ''}" data-art-view="grid">free</button>
+            <button type="button" class="raw-filter ${ui.artView === 'grid' ? 'is-active' : ''}" data-art-view="grid">visual</button>
             <button type="button" class="raw-filter ${ui.artView === 'list' ? 'is-active' : ''}" data-art-view="list">list</button>
           </div>
         </div>
@@ -379,7 +379,7 @@
                   </h2>
                   <span class="c-year">${esc(item.year)}</span>
                 </div>
-                <div class="c-sub">${esc(item.category.toLowerCase())} / ${esc(item.medium)}${imgCount > 1 ? ` Â· ${imgCount} images` : ''}</div>
+                <div class="c-sub">${esc(item.category.toLowerCase())} / ${esc(item.medium)}${imgCount > 1 ? ` · ${imgCount} images` : ''}</div>
               </article>
             `;
             }).join('')}
@@ -557,7 +557,7 @@
                 <div id="contactFormError"></div>
                 ${receipt ? `
                   <div class="form-success" role="status">
-                    draft prepared for <strong>${esc(receipt.name)}</strong> â€”
+                    draft prepared for <strong>${esc(receipt.name)}</strong> -
                     <a class="raw-link" href="${esc(receipt.mailto)}">open in mail app &rarr;</a>
                   </div>
                 ` : ''}
@@ -726,8 +726,8 @@
     showModal(`
       <div class="lightbox-shell" role="dialog" aria-modal="true" aria-label="${esc(item.title)}">
         <div class="lightbox-top">
-          <span>${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}${hasGallery ? ` Â· image ${activeImgIdx + 1}/${imgs.length}` : ''}</span>
-          <button type="button" data-close-modal>close Ã—</button>
+          <span>${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}${hasGallery ? ` · image ${activeImgIdx + 1}/${imgs.length}` : ''}</span>
+          <button type="button" data-close-modal>close —</button>
         </div>
         <div class="lightbox-grid">
           <div class="lightbox-media ${hasGallery ? 'lightbox-media--multi' : ''}">
@@ -755,7 +755,7 @@
           <div class="lightbox-info">
             <h2 class="lightbox-title">${esc(item.title)}</h2>
             <div class="lightbox-meta">
-              <div>${esc(item.year)} Â· ${esc(item.category.toLowerCase())}${hasGallery ? ` Â· ${imgs.length} images` : ''}</div>
+              <div>${esc(item.year)} · ${esc(item.category.toLowerCase())}${hasGallery ? ` · ${imgs.length} images` : ''}</div>
               <div>${esc(item.medium)}</div>
               ${item.dimensions ? `<div>${esc(item.dimensions)}</div>` : ''}
             </div>
@@ -807,6 +807,6 @@
 
   document.title = (ui.route === 'home'
     ? (data.profile.brand || 'net.index')
-    : `${ui.route} â€” ${data.profile.brand || 'net.index'}`).toLowerCase();
+    : `${ui.route} - ${data.profile.brand || 'net.index'}`).toLowerCase();
   render();
 })();
